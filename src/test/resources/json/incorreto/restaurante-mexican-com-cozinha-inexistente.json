@@ -1,0 +1,7 @@
+{
+  "nome": "El Sueno Tacos",
+  "taxaFrete": 80,
+  "cozinha": {
+    "id": 800
+  }
+}
