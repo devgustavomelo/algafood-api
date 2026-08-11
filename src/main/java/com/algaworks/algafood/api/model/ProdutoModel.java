@@ -5,10 +5,13 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import org.springframework.hateoas.RepresentationModel;
+import org.springframework.hateoas.server.core.Relation;
 
+@Relation(collectionRelation = "produtos")
 @Getter
 @Setter
-public class ProdutoModel {
+public class ProdutoModel extends RepresentationModel<ProdutoModel> {
 
     @ApiModelProperty(example = "2")
     private Long id;

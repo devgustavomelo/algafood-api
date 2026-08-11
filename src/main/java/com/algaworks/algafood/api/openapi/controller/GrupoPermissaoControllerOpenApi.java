@@ -7,8 +7,8 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
-
-import java.util.List;
+import org.springframework.hateoas.CollectionModel;
+import org.springframework.http.ResponseEntity;
 
 @Api(tags = "Grupos")
 public interface GrupoPermissaoControllerOpenApi {
@@ -18,22 +18,22 @@ public interface GrupoPermissaoControllerOpenApi {
             @ApiResponse(code = 400, message = "ID do grupo inválido", response = Problem.class),
             @ApiResponse(code = 404, message = "Grupo não encontrado", response = Problem.class)
     })
-    List<PermissaoModel> listar(@ApiParam(value = "ID de um grupo", example = "1", required = true) Long grupoId);
+    CollectionModel<PermissaoModel> listar(@ApiParam(value = "ID de um grupo", example = "1", required = true) Long grupoId);
 
     @ApiOperation("Desassociação da permissão de um grupo")
     @ApiResponses({
             @ApiResponse(code = 204, message = "Desassociação com sucesso"),
             @ApiResponse(code = 404, message = "Grupo ou permissão não encontrado", response = Problem.class)
     })
-    void desassociar(@ApiParam(value = "ID de um grupo", example = "1", required = true) Long grupoId,
-                     @ApiParam(value = "ID de uma permissão", example = "1", required = true) Long permissaoId);
+    ResponseEntity<Void> desassociar(@ApiParam(value = "ID de um grupo", example = "1", required = true) Long grupoId,
+                                     @ApiParam(value = "ID de uma permissão", example = "1", required = true) Long permissaoId);
 
     @ApiOperation("Associação da permissão de um grupo")
     @ApiResponses({
             @ApiResponse(code = 204, message = "Associação com sucesso"),
             @ApiResponse(code = 404, message = "Grupo ou permissão não encontrado", response = Problem.class)
     })
-    void associar(@ApiParam(value = "ID de um grupo", example = "1", required = true) Long grupoId,
+    ResponseEntity<Void> associar(@ApiParam(value = "ID de um grupo", example = "1", required = true) Long grupoId,
                   @ApiParam(value = "ID de uma permissão", example = "1", required = true) Long permissaoId);
 
 }
